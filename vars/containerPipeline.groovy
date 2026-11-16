@@ -35,7 +35,7 @@ def call(Map args = [:]) {
             stage('Checkout App Repo') {
                 // Branch dari webhook Generic Webhook Trigger param pr_base_branch
                 // Fallback ke 'development' jika tidak ada
-                branchName = env.pr_base_branch ?: args.get('buildBranch') ?: 'main'
+                branchName = env.pr_base_branch ?: args.get('buildBranch') ?: 'development'
 
                 git branch: branchName,
                     credentialsId: 'github-jenkins-token',
